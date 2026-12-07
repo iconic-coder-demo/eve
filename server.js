@@ -27,7 +27,10 @@ const routes = [
   ["GET", /^\/v1\/customer\/payment-methods\/?$/, async () => ({ status: 200, body: { payment_methods: [{ type: "card", label: "Test card ending 4242" }] } })],
   ["GET", /^\/v1\/checkout\/setup$/, async (id) => {
     const cart = await bob(`/v1/carts/${id}`);
-    return { status: 200, body: { cart: cart.body, delivery_options: [{ id: "standard", label: "Standard delivery", price: 0 }] } };
+    return { status: 200, body: { cart: cart.body, delivery_options: [
+      { id: "evening", label: "Evening", detail: "Tomorrow Evening (6pm - 10pm)", price: 7.95 },
+      { id: "standard", label: "Standard", detail: "Within 3 business days (9am - 5pm)", price: 7.95 },
+    ] } };
   }],
   ["GET", /^\/v1\/checkout$/, (id) => bob(`/v1/carts/${id}`)],
   ["POST", /^\/v3\/checkout\/validate$/, async () => ({ status: 201, body: { valid: true, errors: [] } })],
